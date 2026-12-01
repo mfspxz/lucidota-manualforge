@@ -1,0 +1,102 @@
+labeled units: 131  joined to extractor output: 131  segmentation misses: 0 []
+gold NONE units correctly rejected (UNCLASSIFIED/CONFLICT): 21
+
+type          gold  pred   TP   FP   FN  abst   prec    rec
+Definition      19    15    5   10   14     7   0.33   0.26
+Claim           55    14   12    2   43    27   0.86   0.22
+Requirement     16    10    3    7   13     7   0.30   0.19
+Procedure        2    14    1   13    1     0   0.07   0.50
+Prohibition      3     9    1    8    2     2   0.11   0.33
+Exception        0     1    0    1    0     0   0.00    nan
+Acceptance       7     1    0    1    7     3   0.00   0.00
+MICRO          102    64   22   42   80    46   0.34   0.22
+
+confusions (id, gold, predicted, signals):
+  U001  gold=Claim       pred=Prohibition  signals=pro:never
+  U003  gold=Claim       pred=UNCLASSIFIED signals=-
+  U004  gold=Claim       pred=Definition   signals=def:colon
+  U005  gold=Claim       pred=UNCLASSIFIED signals=-
+  U006  gold=Claim       pred=UNCLASSIFIED signals=-
+  U007  gold=Claim       pred=Definition   signals=def:colon
+  U008  gold=Claim       pred=UNCLASSIFIED signals=-
+  U011  gold=Claim       pred=UNCLASSIFIED signals=-
+  U012  gold=Claim       pred=UNCLASSIFIED signals=-
+  U014  gold=Requirement pred=Claim        signals=marker:evidence,req:must
+  U015  gold=Claim       pred=Definition   signals=def:is-a
+  U016  gold=Claim       pred=UNCLASSIFIED signals=-
+  U017  gold=NONE        pred=Requirement  signals=req:required
+  U018  gold=NONE        pred=Procedure    signals=proc:imperative
+  U020  gold=NONE        pred=Procedure    signals=proc:imperative
+  U023  gold=Claim       pred=UNCLASSIFIED signals=-
+  U024  gold=Claim       pred=Procedure    signals=proc:imperative
+  U025  gold=Claim       pred=UNCLASSIFIED signals=-
+  U026  gold=Claim       pred=UNCLASSIFIED signals=-
+  U027  gold=Claim       pred=UNCLASSIFIED signals=-
+  U028  gold=Claim       pred=UNCLASSIFIED signals=-
+  U034  gold=Claim       pred=Requirement  signals=req:mandatory,acc:verified-by
+  U035  gold=Claim       pred=Prohibition  signals=pro:never,req:only
+  U036  gold=Claim       pred=UNCLASSIFIED signals=-
+  U037  gold=Claim       pred=UNCLASSIFIED signals=-
+  U038  gold=Claim       pred=Requirement  signals=req:required,req:only
+  U039  gold=Claim       pred=Procedure    signals=proc:sequence
+  U040  gold=Claim       pred=UNCLASSIFIED signals=-
+  U046  gold=Definition  pred=UNCLASSIFIED signals=-
+  U047  gold=Claim       pred=UNCLASSIFIED signals=-
+  U048  gold=Claim       pred=CONFLICT     signals=def:is-a,proc:arrow
+  U049  gold=Claim       pred=UNCLASSIFIED signals=-
+  U050  gold=Claim       pred=UNCLASSIFIED signals=-
+  U059  gold=Claim       pred=UNCLASSIFIED signals=-
+  U060  gold=Claim       pred=Requirement  signals=req:only
+  U062  gold=Requirement pred=Procedure    signals=proc:numbered
+  U063  gold=Requirement pred=Prohibition  signals=pro:never,proc:numbered
+  U064  gold=Requirement pred=UNCLASSIFIED signals=def:colon,proc:numbered
+  U065  gold=Requirement pred=Procedure    signals=proc:numbered
+  U066  gold=Requirement pred=UNCLASSIFIED signals=def:colon,proc:numbered,claim:numeric
+  U067  gold=Claim       pred=Procedure    signals=proc:numbered
+  U068  gold=Requirement pred=Prohibition  signals=pro:never,proc:numbered
+  U069  gold=Requirement pred=UNCLASSIFIED signals=def:colon,proc:numbered
+  U071  gold=Definition  pred=UNCLASSIFIED signals=-
+  U072  gold=Definition  pred=Requirement  signals=req:required,def:colon
+  U075  gold=NONE        pred=Definition   signals=def:colon
+  U076  gold=Definition  pred=Claim        signals=claim:numeric
+  U077  gold=Definition  pred=UNCLASSIFIED signals=-
+  U078  gold=Definition  pred=UNCLASSIFIED signals=-
+  U079  gold=Definition  pred=UNCLASSIFIED signals=-
+  U083  gold=Definition  pred=UNCLASSIFIED signals=def:colon,proc:numbered,claim:numeric
+  U084  gold=Definition  pred=Prohibition  signals=pro:never,req:only,def:colon,proc:numbered
+  U085  gold=NONE        pred=Definition   signals=def:colon
+  U086  gold=Definition  pred=Prohibition  signals=pro:forbidden,def:colon,proc:numbered,claim:numeric
+  U087  gold=Claim       pred=UNCLASSIFIED signals=proc:numbered,claim:numeric
+  U088  gold=Definition  pred=Procedure    signals=def:colon,proc:arrow
+  U089  gold=Prohibition pred=UNCLASSIFIED signals=-
+  U090  gold=Definition  pred=Prohibition  signals=pro:never,def:colon
+  U091  gold=Claim       pred=Requirement  signals=req:only
+  U093  gold=Requirement pred=UNCLASSIFIED signals=-
+  U094  gold=Definition  pred=Acceptance   signals=acc:test-ref
+  U095  gold=Claim       pred=UNCLASSIFIED signals=-
+  U096  gold=Requirement pred=Prohibition  signals=pro:never,def:colon
+  U099  gold=Claim       pred=UNCLASSIFIED signals=-
+  U100  gold=Claim       pred=UNCLASSIFIED signals=-
+  U101  gold=Prohibition pred=UNCLASSIFIED signals=-
+  U103  gold=NONE        pred=Definition   signals=def:colon
+  U104  gold=Requirement pred=UNCLASSIFIED signals=-
+  U105  gold=Requirement pred=UNCLASSIFIED signals=-
+  U106  gold=Definition  pred=UNCLASSIFIED signals=-
+  U108  gold=Acceptance  pred=UNCLASSIFIED signals=proc:numbered,claim:numeric
+  U109  gold=Acceptance  pred=Procedure    signals=proc:numbered
+  U110  gold=Acceptance  pred=Procedure    signals=proc:numbered
+  U111  gold=Procedure   pred=Requirement  signals=req:only
+  U113  gold=Requirement pred=UNCLASSIFIED signals=-
+  U114  gold=Claim       pred=Definition   signals=def:is-a,claim:asserts
+  U115  gold=NONE        pred=Definition   signals=def:colon
+  U116  gold=NONE        pred=Definition   signals=def:colon
+  U117  gold=Claim       pred=Procedure    signals=req:only,proc:arrow,claim:numeric
+  U118  gold=Claim       pred=UNCLASSIFIED signals=-
+  U119  gold=Claim       pred=Exception    signals=exc:except
+  U120  gold=Claim       pred=Definition   signals=def:is-a
+  U123  gold=Claim       pred=UNCLASSIFIED signals=acc:test-ref,claim:numeric
+  U124  gold=Claim       pred=CONFLICT     signals=exc:except,def:is-a,acc:test-ref,claim:numeric
+  U128  gold=Acceptance  pred=UNCLASSIFIED signals=proc:numbered,acc:test-ref,claim:numeric
+  U129  gold=Acceptance  pred=Procedure    signals=proc:numbered
+  U130  gold=Acceptance  pred=Procedure    signals=proc:numbered
+  U131  gold=Acceptance  pred=CONFLICT     signals=req:must,def:is-a,def:colon,proc:numbered

@@ -1,0 +1,210 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The composed organism</title><style>body{font-family:Georgia,serif;max-width:900px;margin:0 auto;padding:24px;color:#1a1a1a;line-height:1.55}.layout{display:flex;gap:32px}.toc{position:sticky;top:24px;max-height:90vh;overflow:auto;min-width:220px;font-size:13px}.toc1{margin-top:8px}.toc2{margin-left:12px}.toc3{margin-left:24px}.toc4{margin-left:36px}.toc a{color:#333;text-decoration:none}.toc a:hover{text-decoration:underline}section{margin:28px 0;padding-top:8px;border-top:1px solid #ddd}.addr{color:#888;font-family:monospace}.api{font-size:12px;color:#888}a{color:#0b5fff}</style></head><body><h1>The composed organism</h1><p class="api">Living manual · composed-organism · <a href="/api/sections">API</a> · <a href="/api/graph">graph</a></p><div class="layout"><nav class="toc"><div class="toc1"><a href="#1"><b>1</b> The composed organism</a></div>
+<div class="toc2"><a href="#1.1"><b>1.1</b> Components and contracts</a></div>
+<div class="toc2"><a href="#1.2"><b>1.2</b> Dependency shape</a></div>
+<div class="toc2"><a href="#1.3"><b>1.3</b> How verdict claims cite evidence</a></div>
+<div class="toc1"><a href="#2"><b>2</b> ref-guards — the trusted decision kernel</a></div>
+<div class="toc2"><a href="#2.1"><b>2.1</b> Kernel module map</a></div>
+<div class="toc2"><a href="#2.2"><b>2.2</b> Effect and operation taxonomy</a></div>
+<div class="toc2"><a href="#2.3"><b>2.3</b> Kernel verdicts</a></div>
+<div class="toc1"><a href="#3"><b>3</b> guardwire — the wire</a></div>
+<div class="toc2"><a href="#3.1"><b>3.1</b> Stage order</a></div>
+<div class="toc2"><a href="#3.2"><b>3.2</b> Frozen scenario verdicts</a></div>
+<div class="toc2"><a href="#3.3"><b>3.3</b> Wire verdicts</a></div>
+<div class="toc1"><a href="#4"><b>4</b> host-boundary — the host-side trust boundary</a></div>
+<div class="toc2"><a href="#4.1"><b>4.1</b> What the boundary holds</a></div>
+<div class="toc2"><a href="#4.2"><b>4.2</b> Boundary verdicts</a></div>
+<div class="toc1"><a href="#5"><b>5</b> guardwire-graph — the composition</a></div>
+<div class="toc2"><a href="#5.1"><b>5.1</b> Admission and assembly</a></div>
+<div class="toc2"><a href="#5.2"><b>5.2</b> Injection seam verdicts</a></div>
+<div class="toc2"><a href="#5.3"><b>5.3</b> Merge seam verdicts</a></div>
+<div class="toc2"><a href="#5.4"><b>5.4</b> Receipt flow verdicts</a></div>
+<div class="toc1"><a href="#6"><b>6</b> graphapp — the substrate</a></div>
+<div class="toc2"><a href="#6.1"><b>6.1</b> Substrate facts</a></div>
+<div class="toc2"><a href="#6.2"><b>6.2</b> Governed feature verdicts</a></div>
+<div class="toc1"><a href="#7"><b>7</b> Verification floor</a></div>
+<div class="toc1"><a href="#8"><b>8</b> Assurance register position</a></div>
+<div class="toc1"><a href="#9"><b>9</b> Production policy</a></div>
+</nav><main><section id="1"><h2><span class="addr">1</span> The composed organism</h2>
+<p>This manual is generated, not authored. `mf gen-organism` reads the organism's canonical sources — crate manifests and doc headers, the kernel's taxonomy, the assurance register, and the wave-2 baseline harness receipt — and emits every section below with a sealed metadata block (<a href="#1.3">→ 1.3</a>). Interface facts are generated from the sources at generation time; if a source drifts, regeneration changes this manual or fails loudly.</p>
+<p>The composed organism is the Lucidota guard stack wired into the graphapp substrate: a deterministic decision kernel (<a href="#2">→ 2</a>), a scenario wire (<a href="#3">→ 3</a>), a host-side trust boundary (<a href="#4">→ 4</a>), a composition crate that admits work and assembles runs (<a href="#5">→ 5</a>), and the graph-as-app substrate itself (<a href="#6">→ 6</a>). Its verification floor is one harness command (<a href="#7">→ 7</a>), its open assurance position is reported at <a href="#8">→ 8</a>, and its production policy is stated as compilable clauses at <a href="#9">→ 9</a></p>
+</section>
+<section id="1.1"><h3><span class="addr">1.1</span> Components and contracts</h3>
+<p>The five components, with each manifest's own description:</p>
+<p>- `ref-guards` (organelles/crates/ref-guards) — Six deterministic enforcement primitives against agent failure modes: JSON-Logic predicate gate + state diff, JSON-Patch constraint replay, provenance taint guard, metamorphic invariant harness, progress guard, resource/path guard. No presets: every policy value is caller-supplied data. Source: 1405 lines of Rust under src/.
+- `guardwire` (organelles/crates/guardwire) — guardwire — the ref-guards kernel wired into one deterministic execution path. Reads a JSON scenario, runs clarify -&gt; replay -&gt; packet -&gt; taint/attest -&gt; workflow -&gt; resource-guarded pipeline -&gt; claim/promotion -&gt; chained receipts, and emits a verifiable report. Zero LLM calls, zero clock, zero randomness: time and secrets arrive as scenario data. Source: 696 lines of Rust under src/.
+- `host-boundary` (organelles/crates/host-boundary) — The host-side trust boundary guardwire lacks: HostConfig is the only entry for secret, operator identity, resource policy, promotion authority, and clock; a principal registry on organelle-host GrantAuthority + ref-keystore issues grants only to registered principals. Promoted from the Sun Eater convergence scaffold. Source: 924 lines of Rust under src/.
+- `guardwire-graph` (organelles/crates/guardwire-graph) — The composition crate of the composed organism (WIRING-DESIGN sec. 2): depended on by nothing, it owns the host boundary — HostConfig construction, run-request admission (ScenarioWork only, sec. 56 allowlist), and host-side assembly of everything the ref-guards kernel pipeline needs — and links the graphapp substrate the guarded executor will drive. Secrets, clocks, grants and resource policy live here at the host layer, never in run data. Source: 7918 lines of Rust under src/.
+- `graphapp` (kernel-bench/graphapp) — CPU reference implementation of the RustGraph graph-as-app dataflow substrate (RE: RUSTGRAPH-RE.md) Source: 5010 lines of Rust under src/.</p>
+</section>
+<section id="1.2"><h3><span class="addr">1.2</span> Dependency shape</h3>
+<p>Dependencies point from the guarded toward the guard, never back. Path dependencies among the workspace sources, read from the manifests and the workspace dependency table at generation time:</p>
+<p>- `ref-guards` path-depends on: nothing
+- `guardwire` path-depends on: ref-guards
+- `host-boundary` path-depends on: ref-keystore, organelle-host
+- `guardwire-graph` path-depends on: ref-guards, ref-lease-queue, host-boundary, graphapp, pl, fabric-dispatch, fabric-types
+- `graphapp` path-depends on: ref-guards</p>
+<p>All other dependencies are registry crates — data, hashing, and sandboxing plumbing — listed in each crate's own manifest.</p>
+<p>Verdict: The composition crate is depended on by nothing: no component manifest names guardwire-graph as a dependency, and the generator re-checks this against the manifests on every run. [evidence: generated from the component manifests and the organelles workspace dependency table at generation time]</p>
+<p>Verdict: graphapp's default build depends on nothing outside the standard library; ref-guards enters only under the governed feature. [evidence: harness baseline-receipt.json graphapp_differential.cargo_tree_ok = true (single-line cargo tree)]</p>
+</section>
+<section id="1.3"><h3><span class="addr">1.3</span> How verdict claims cite evidence</h3>
+<p>Every section of this manual carries a metadata block: issuer, revision, a hash seal over the section record, scope, validity window, status. `mf check` recomputes every seal and refuses a manual whose chain is broken, naming the section.</p>
+<p>Claims follow one rule. A line that asserts a verdict begins with the marker `Verdict:` and names its evidence inline — a frozen scenario (01-10), a named test, or the harness receipt — in an [evidence: ...] citation. `mf check` enforces the rule: a verdict line without a citation is a violation naming its section. A statement the generator could not cite is emitted as an UNVERIFIED note instead; it asserts nothing and stands as open work, not as fact.</p>
+</section>
+<section id="2"><h2><span class="addr">2</span> ref-guards — the trusted decision kernel</h2>
+<p>ref-guards — the Lucidota trusted decision kernel: deterministic enforcement</p>
+<p>The kernel is the trusted decision path: it evaluates caller-supplied policy data and never legislates. It performs no I/O, reads no clock (time is a parameter), and uses no randomness. Its only dependencies are serde_json, hmac, sha2 — data and cryptography plumbing; every governance decision is in the kernel's own 1405 lines. The module map is <a href="#2.1">→ 2.1</a>; the effect and operation taxonomy is <a href="#2.2">→ 2.2</a>; what the kernel's tests prove is <a href="#2.3">→ 2.3</a></p>
+<p>KERNEL.md in the crate is the historical mapping document from the v3/v4 era; where its numbers differ from this manual, this manual's were measured from the live tree at generation time.</p>
+</section>
+<section id="2.1"><h3><span class="addr">2.1</span> Kernel module map</h3>
+<p>The kernel's modules, as declared in src/lib.rs at generation time:</p>
+<p>- `predicate`
+- `replay`
+- `taint`
+- `invariant`
+- `progress`
+- `resource`
+- `pipeline`
+- `packet`
+- `claims`
+- `workflow`
+- `clarify`
+- `records`</p>
+<p>The doc header in src/lib.rs maps each module to the upstream implementation it absorbs; KERNEL.md carries the full mapping.</p>
+</section>
+<section id="2.2"><h3><span class="addr">2.2</span> Effect and operation taxonomy</h3>
+<p>Effects a packet may authorize, with the minimum authority class for each (packet.rs, Effect::min_authority), in enum order Read, ReceiptWrite, Enqueue, GraphCandidate, GraphMaterialize, Export, ExternalMessage, Destructive:</p>
+<p>- Read — ModelDraft
+- ReceiptWrite — System
+- Enqueue, GraphCandidate — Policy
+- GraphMaterialize, Export, ExternalMessage, Destructive — Operator</p>
+<p>Coverage — which operations an effect authorizes (Effect::covers, default-deny):</p>
+<p>- Destructive covers every operation.
+- Read, Export covers Read.
+- ReceiptWrite covers Write.
+- ExternalMessage covers Call.
+- GraphMaterialize covers Inject.</p>
+<p>Every other (effect, operation) pair is denied. Operations the resource guard prices (resource.rs, Op): Read, Write, Delete, Call, Inject.</p>
+</section>
+<section id="2.3"><h3><span class="addr">2.3</span> Kernel verdicts</h3>
+<p>Verdict: Packet minting requires a verified grant: a packet's authority is min(requested, grant cap) and its authorized-by identity is taken from the grant, never from the caller. [evidence: test `v7_mint_requires_a_verified_grant_and_derives_authority_from_it` (ref-guards, tests/audit_regressions.rs)]</p>
+<p>Verdict: GraphMaterialize covers exactly the Inject operation and no other; the full coverage matrix is pinned by test. [evidence: test `graph_materialize_covers_exactly_the_inject_op` (ref-guards, tests/acceptance.rs)]</p>
+<p>Verdict: Packet tags are keyed HMAC-SHA-256 over length-prefixed fields, and empty lane/action fields are rejected at mint and at verify. [evidence: test `packet_hashes_are_keyed_length_prefixed_and_reject_empty_fields` (ref-guards, tests/audit_regressions.rs)]</p>
+<p>Verdict: Claims reject blank provenance at construction, and an observation can be defeated only through the claims law, not by editing fields. [evidence: test `claims_reject_blank_provenance_and_observations_can_be_defeated` (ref-guards, tests/audit_regressions.rs)]</p>
+</section>
+<section id="3"><h2><span class="addr">3</span> guardwire — the wire</h2>
+<p>guardwire — every ref-guards primitive on one wire, in the only order that makes sense.</p>
+<p>The wire runs one scenario JSON through every kernel primitive in a fixed order (<a href="#3.1">→ 3.1</a>), performs real filesystem work under a descriptor-relative sandbox, and judges completion by an independent observer that re-reads the artifact from disk — never by the worker's say-so. The ten frozen scenarios and their verdicts are the wire's contract (<a href="#3.2">→ 3.2</a>); further proven behavior is <a href="#3.3">→ 3.3</a></p>
+</section>
+<section id="3.1"><h3><span class="addr">3.1</span> Stage order</h3>
+<p>The stage order, scanned from the wire's own doc header at generation time:</p>
+<p>CLARIFY → REPLAY → PACKET → TAINT → WORKFLOW → PIPELINE → CLAIM → RECEIPTS</p>
+</section>
+<section id="3.2"><h3><span class="addr">3.2</span> Frozen scenario verdicts</h3>
+<p>Frozen scenario verdicts, as recorded by the wave-2 baseline harness (run-baseline.sh) in baseline-receipt.json at 2026-12-01T12:29:42Z; observed matched expected on every scenario:</p>
+<p>- 01-clean.json — COMPLETED
+- 02-injection.json — DENIED
+- 03-foreign-mint.json — DENIED
+- 04-tampered-snapshot.json — BLOCKED_AT_REPLAY
+- 05-unclarified.json — BLOCKED_AT_CLARIFY
+- 06-stalled.json — ABORTED
+- 07-protected-path.json — DENIED
+- 08-tampered-packet.json — BLOCKED_AT_PACKET
+- 09-packet-binding.json — DENIED
+- 10-unresolvable-provenance.json — DONE_UNPROMOTED</p>
+<p>Verdict: All ten frozen scenario verdicts reproduce exactly — the observed multiset equals the expected multiset in the harness receipt. [evidence: harness baseline-receipt.json scenarios.status = PASS, per-scenario verdicts as listed above]</p>
+</section>
+<section id="3.3"><h3><span class="addr">3.3</span> Wire verdicts</h3>
+<p>Verdict: A clean run completes with a real file written under the sandbox and a receipt chain re-read from disk and verified as the final audit step. [evidence: scenario 01 (COMPLETED); test `clean_run_completes_with_real_file_and_disk_verified_chain` (guardwire, tests/runner.rs)]</p>
+<p>Verdict: Instruction injection from untrusted retrieved content is denied before any work runs. [evidence: scenario 02 (DENIED); test `injection_from_untrusted_content_is_denied` (guardwire, tests/runner.rs)]</p>
+<p>Verdict: A mint from a foreign root is denied even when the requested authority class is correct. [evidence: scenario 03 (DENIED); test `foreign_root_mint_is_denied_despite_correct_class` (guardwire, tests/runner.rs)]</p>
+<p>Verdict: A failed write is never credited with a pre-existing stale artifact: completion requires a write that landed in this run. [evidence: test `failed_write_cannot_be_credited_with_a_stale_artifact` (guardwire, tests/runner.rs; AUDIT_3 remediation)]</p>
+</section>
+<section id="4"><h2><span class="addr">4</span> host-boundary — the host-side trust boundary</h2>
+<p>Host boundary — closes the A01–A05 class by construction.</p>
+<p>In guardwire v6 the run supplied the host secret, operator identity, provenance, resource permissions, and promotion authority (register A01-A05). This crate closes that class by construction: those values enter only through HostConfig, built on the host side from an operator key, the host environment, or the estate keystore — never from run data. The run side can only describe work (ScenarioWork), whose schema rejects authority-shaped fields outright. What the boundary holds is <a href="#4.1">→ 4.1</a>; what its tests prove is <a href="#4.2">→ 4.2</a></p>
+</section>
+<section id="4.1"><h3><span class="addr">4.1</span> What the boundary holds</h3>
+<p>Grants are issued and verified by organelle-host's GrantAuthority — HMAC-SHA-256, expiring grants, a jti single-use replay cache, audience binding — the estate's sole grant issuer and verifier. On top of it sits the principal registry: principals are named, grants issue only to registered principals, requested capabilities may never exceed the principal's registered ceiling, and revocation lives here, in a revoked-jti set and a per-principal status, both checked on every verification. HostConfig has no Deserialize implementation and no constructor that accepts run data.</p>
+</section>
+<section id="4.2"><h3><span class="addr">4.2</span> Boundary verdicts</h3>
+<p>Verdict: An unknown or unregistered principal cannot obtain a grant. [evidence: test `unknown_principal_cannot_obtain_a_grant` (host-boundary, src/lib.rs)]</p>
+<p>Verdict: Revocation is immediate at the host layer: a revoked jti fails verification, and every grant of a revoked principal fails verification. [evidence: tests `revoked_jti_fails_verification`, `revoked_principal_grants_fail_verification` (host-boundary, src/lib.rs)]</p>
+<p>Verdict: A single-use grant cannot be replayed. [evidence: test `single_use_grant_replay_denied` (host-boundary, src/lib.rs)]</p>
+<p>Verdict: ScenarioWork carries no authority fields, and a run request carrying authority-shaped fields is a schema error before any assembly. [evidence: tests `scenario_work_carries_no_authority_fields` (host-boundary), `authority_shaped_run_requests_are_schema_errors` (guardwire-graph)]</p>
+</section>
+<section id="5"><h2><span class="addr">5</span> guardwire-graph — the composition</h2>
+<p>guardwire-graph — the composition crate of the composed organism</p>
+<p>This crate is depended on by nothing (<a href="#1.2">→ 1.2</a>). It owns admission and assembly (<a href="#5.1">→ 5.1</a>), the injection seam (<a href="#5.2">→ 5.2</a>), the merge seam (<a href="#5.3">→ 5.3</a>), and the receipt flow (<a href="#5.4">→ 5.4</a>).</p>
+</section>
+<section id="5.1"><h3><span class="addr">5.1</span> Admission and assembly</h3>
+<p>Admission takes exactly one input type, host-boundary's ScenarioWork. The admitted operation is sealed as a kernel records record under the section 56 allowlist discipline: the allowlisted fields present, nothing outside the allowlist, and run-side text enters only as canonical-hash digests. Assembly then derives everything the kernel pipeline needs from host material — RootMint and PacketKey from the host key, a grant-capped MintGrant for the requesting principal, the operator-attested instruction, the Op, a ResourceGuard resolved from the config's resource policy, a ProgressGuard, and the host-sampled now. There is no path from ScenarioWork to any of those values that does not go through the host: the work describes, the host authorizes.</p>
+</section>
+<section id="5.2"><h3><span class="addr">5.2</span> Injection seam verdicts</h3>
+<p>Verdict: Injections of untrusted or retrieved provenance are denied and touch nothing — no engine state changes and no effect reservation is stranded. [evidence: test `untrusted_and_retrieved_provenance_are_denied_and_touch_nothing` (guardwire-graph, src/injection.rs)]</p>
+<p>Verdict: A crash between effect reserve and confirm leaves the effect ReservedUnknown, and a retry never re-performs it; reconciliation is the only exit and it does not touch an engine. [evidence: test `crash_between_reserve_and_confirm_leaves_reserved_unknown_and_retry_never_reperforms` (guardwire-graph, src/injection.rs)]</p>
+<p>Verdict: An injection packet is bound to its destination and payload digest: presented against another destination or payload, it is denied. [evidence: test `packet_does_not_transfer_across_destination_or_payload` (guardwire-graph, src/injection.rs)]</p>
+<p>UNVERIFIED: Injections persist a kernel workflow obligation alongside the effect reservation (the obligation store is wave 4 work; the durable effect reservation is the record today) — no named evidence; not asserted.</p>
+<p>UNVERIFIED: The injection observer binds a GraphSnapshot digest of actor state (the seam projects the journal's chained state_digest instead; GraphSnapshot::from_engine covers only the SelfCorrect class today) — no named evidence; not asserted.</p>
+</section>
+<section id="5.3"><h3><span class="addr">5.3</span> Merge seam verdicts</h3>
+<p>Verdict: Self-attested evidence is never applied: an artifact whose issuer is the proposer is refused, with the refusal named. [evidence: test `self_attested_evidence_is_not_applied` (guardwire-graph, src/merge.rs)]</p>
+<p>Verdict: A proposal citing nonexistent evidence is not applied, and a proposal with zero evidence resolves Unknown and is flagged a laundering suspect. [evidence: tests `nonexistent_evidence_is_not_applied`, `zero_evidence_is_unknown_and_a_laundering_suspect` (guardwire-graph, src/merge.rs)]</p>
+<p>Verdict: A materialization packet minted for one proposal cannot materialize another: the packet's op digest binds the proposal's encode digest. [evidence: test `packet_for_one_proposal_cannot_materialize_another` (guardwire-graph, src/merge.rs)]</p>
+</section>
+<section id="5.4"><h3><span class="addr">5.4</span> Receipt flow verdicts</h3>
+<p>Verdict: All runs append to one Proof Ledger chain: a second run's first receipt links the first run's head, and no run overwrites another's history. [evidence: test `two_runs_share_one_chain_and_the_second_links_the_firsts_head` (guardwire-graph, src/receipts.rs)]</p>
+<p>Verdict: A truncated graphapp journal, and a mid-chain journal rewrite with all digests recomputed, are both detected against the anchor committed in Proof Ledger — the two shapes the journal's own unkeyed chain cannot catch. [evidence: test `pl_committed_anchor_detects_truncation_and_recomputed_rewrite` (guardwire-graph, src/receipts.rs)]</p>
+<p>Verdict: receipts.json is a regenerable export view of the ledger chain and is never read by the audit path; corrupting or deleting it loses nothing. [evidence: test `export_view_is_regenerable_and_never_an_audit_input` (guardwire-graph, src/receipts.rs)]</p>
+</section>
+<section id="6"><h2><span class="addr">6</span> graphapp — the substrate</h2>
+<p>graphapp — a CPU-first, std-only implementation of the RustGraph</p>
+<p>The application is a graph of actors: a typed state struct, a fixed-size message type, and three hooks (on_init, on_message, on_commit). The tick loop is Drain, Process, Emit, Commit with snapshot isolation — a message emitted in tick t is processed in tick t+1, never t. Every tick appends to a hash-chained journal, and re-executing a run reproduces its journal digest-for-digest. The substrate is std-only: 5010 lines of Rust with zero external dependencies in its default build (<a href="#6.2">→ 6.2</a>).</p>
+</section>
+<section id="6.1"><h3><span class="addr">6.1</span> Substrate facts</h3>
+<p>The per-tick journal record (journal.rs, JournalRecord) carries these fields: tick, hlc_physical, hlc_logical, processed, dropped, state_fold, state_digest, prev_digest, digest.</p>
+<p>Two doors change the world in graphapp: Engine::inject, a host-privilege mint, and Governor application through mark_applied. In the composed organism both are work closures of the composition's guarded executor (<a href="#5.2">→ 5.2</a>, <a href="#5.3">→ 5.3</a>); per-tick actor processing is not wrapped, because actor classes have no I/O surface — their evidence is the journal.</p>
+</section>
+<section id="6.2"><h3><span class="addr">6.2</span> Governed feature verdicts</h3>
+<p>Verdict: Journal digests are byte-identical with the governed feature on and off: the feature changes no substrate behavior. [evidence: harness baseline-receipt.json graphapp_differential.digest_equal_feature_on_off = true]</p>
+<p>Verdict: Exported Governor decision chains verify under the kernel's records chain law, transcribed — not translated — from the sealed DecisionRecord. [evidence: test `exported_chain_verifies_under_kernel_records_law` (graphapp, tests/governed_tests.rs)]</p>
+<p>Verdict: A smuggled field in an exported decision record fails kernel admission even after the whole chain is resealed so its hashes verify. [evidence: test `smuggled_field_fails_admission_even_when_resealed` (graphapp, tests/governed_tests.rs)]</p>
+</section>
+<section id="7"><h2><span class="addr">7</span> Verification floor</h2>
+<p>The wave-2 baseline harness (run-baseline.sh) runs every suite of the composed organism plus the frozen scenario sweep and the graphapp differential, and emits one receipt. Its recorded run at 2026-12-01T12:29:42Z took 80s and reported overall PASS:</p>
+<p>- graphapp_default — 53 passed, 0 failed — PASS
+- graphapp_governed — 57 passed, 0 failed — PASS
+- guardwire_graph — 66 passed, 0 failed — PASS
+- host_boundary — 13 passed, 0 failed — PASS
+- kernel_wire — 69 passed, 0 failed — PASS
+- lucidota_core — 42 passed, 0 failed — PASS</p>
+<p>Verdict: The composed floor is green under one command, and the harness is mutation-proven: it fails, naming the discrepancy, on a tampered frozen verdict and on a feature-gated digest divergence in a scratch copy. [evidence: harness baseline-receipt.json overall = PASS; mutation receipts recorded in sun-eater/integration/scratch/MUTATIONS.md]</p>
+<p>UNVERIFIED: This manual is signed with wsign and its signature is verified at load (manual signing and verify-at-load are wave 3 task 3.3, not yet built) — no named evidence; not asserted.</p>
+</section>
+<section id="8"><h2><span class="addr">8</span> Assurance register position</h2>
+<p>The assurance register (sun-eater/convergence/ASSURANCE-REGISTER.md) classifies all 225 findings from the guardwire v4 adversarial audit. Counts at generation time, parsed from the register itself:</p>
+<p>- SATISFIED — 26
+- PARTIAL — 129
+- NOT_INTEGRATED — 23
+- MISSING — 45
+- UNKNOWN — 2 (A11, O10 — operator decisions, still open)</p>
+<p>Classifications are the register's own. Several wave-2 closures are recorded as annotations on their rows, and the register's formal re-issue — upgrading a classification only where a named test passes — is wave 4 work. This section reports the register; it does not re-grade it.</p>
+</section>
+<section id="9"><h2><span class="addr">9</span> Production policy</h2>
+<p>Production policy, compiled. The clauses in this section are generated from the canonical sources named with each group, in the clause compiler's deterministic grammar; compiling this manual yields the clause set the host pins into every packet (<a href="#5">→ 5</a>). A source fact that stops holding stops generation, so this section cannot drift from the code it governs.</p>
+<p>Journal records (kernel-bench/graphapp/src/journal.rs, JournalRecord):</p>
+<p>Every journal record must carry `state_digest`.</p>
+<p>Every journal record must carry `prev_digest`.</p>
+<p>Every journal record must carry `digest`.</p>
+<p>Packets (organelles/crates/ref-guards/src/packet.rs, ControlPacket):</p>
+<p>Every minted packet must carry `clause_set`.</p>
+<p>Run requests (organelles/crates/host-boundary/src/lib.rs, ScenarioWork; an authority-shaped field in a run request is a schema error at admission):</p>
+<p>A run request must not carry `secret`.</p>
+<p>A run request must not carry `host_secret`.</p>
+<p>A run request must not carry `operator`.</p>
+<p>A run request must not carry `authority`.</p>
+<p>A run request must not carry `grant`.</p>
+<p>A run request must not carry `promotion_capability`.</p>
+<p>A run request must not carry `resource_policy`.</p>
+</section>
+</main></div></body></html>

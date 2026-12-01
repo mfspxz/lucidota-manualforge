@@ -1,0 +1,9 @@
+[package]
+name = "kernel-proof"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 3 task 3.5 acceptance proof: mf compile artifacts are consumed by the real ref-guards kernel (replay + predicate), not just shaped like it. Deliberately NOT part of the mf package — mf stays std-only zero-dependency; this crate is the bridge that proves the artifacts are kernel-consumable."
+
+[dependencies]
+ref-guards = { path = "../../organelles/crates/ref-guards" }
+serde_json = "1"

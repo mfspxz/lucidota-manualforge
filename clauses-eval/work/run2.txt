@@ -1,0 +1,70 @@
+labeled units: 131  joined to extractor output: 131  segmentation misses: 0 []
+gold NONE units correctly rejected (UNCLASSIFIED/CONFLICT): 14
+
+type          gold  pred   TP   FP   FN  abst   prec    rec
+Definition      19    21   10   11    9     4   0.48   0.53
+Claim           55    59   43   16   12     3   0.73   0.78
+Requirement     16     8    4    4   12     8   0.50   0.25
+Procedure        2     0    0    0    2     1    nan   0.00
+Prohibition      3     4    2    2    1     1   0.50   0.67
+Exception        0     1    0    1    0     0   0.00    nan
+Acceptance       7     3    2    1    5     4   0.67   0.29
+MICRO          102    96   61   35   41    21   0.64   0.60
+
+confusions (id, gold, predicted, signals):
+  U001  gold=Claim       pred=Prohibition  signals=pro:never
+  U015  gold=Claim       pred=Definition   signals=def:is-a,claim:stative
+  U017  gold=NONE        pred=Requirement  signals=req:required
+  U022  gold=NONE        pred=Claim        signals=claim:stative
+  U029  gold=NONE        pred=Claim        signals=claim:stative
+  U034  gold=Claim       pred=Requirement  signals=req:mandatory,acc:verified-by,claim:stative
+  U035  gold=Claim       pred=UNCLASSIFIED signals=pro:never,acc:threshold,claim:stative
+  U038  gold=Claim       pred=Requirement  signals=req:required,claim:stative
+  U046  gold=Definition  pred=Claim        signals=claim:stative
+  U047  gold=Claim       pred=UNCLASSIFIED signals=-
+  U048  gold=Claim       pred=Definition   signals=def:is-a,claim:stative
+  U051  gold=NONE        pred=Claim        signals=claim:stative
+  U052  gold=NONE        pred=Claim        signals=claim:stative
+  U053  gold=NONE        pred=Claim        signals=claim:stative
+  U054  gold=NONE        pred=Claim        signals=claim:stative
+  U055  gold=NONE        pred=Claim        signals=claim:stative
+  U056  gold=NONE        pred=Claim        signals=claim:stative
+  U062  gold=Requirement pred=UNCLASSIFIED signals=def:colon,claim:stative
+  U063  gold=Requirement pred=UNCLASSIFIED signals=pro:never,claim:stative
+  U064  gold=Requirement pred=UNCLASSIFIED signals=def:colon,claim:stative
+  U065  gold=Requirement pred=UNCLASSIFIED signals=-
+  U066  gold=Requirement pred=UNCLASSIFIED signals=def:colon,claim:stative,claim:numeric
+  U068  gold=Requirement pred=UNCLASSIFIED signals=pro:never,def:colon
+  U069  gold=Requirement pred=Definition   signals=def:colon
+  U071  gold=Definition  pred=Claim        signals=claim:stative
+  U072  gold=Definition  pred=Requirement  signals=req:required,def:colon
+  U075  gold=NONE        pred=Definition   signals=def:colon
+  U080  gold=Prohibition pred=UNCLASSIFIED signals=pro:never,def:colon
+  U081  gold=Procedure   pred=Claim        signals=claim:stative,claim:numeric
+  U082  gold=NONE        pred=Definition   signals=def:colon
+  U083  gold=Definition  pred=Claim        signals=claim:numeric
+  U084  gold=Definition  pred=UNCLASSIFIED signals=pro:never,claim:stative
+  U085  gold=NONE        pred=Definition   signals=def:colon
+  U086  gold=Definition  pred=Prohibition  signals=pro:forbidden,claim:stative,claim:numeric
+  U090  gold=Definition  pred=UNCLASSIFIED signals=pro:never,def:colon,claim:stative
+  U093  gold=Requirement pred=UNCLASSIFIED signals=acc:threshold,claim:stative
+  U094  gold=Definition  pred=UNCLASSIFIED signals=def:colon,acc:threshold
+  U096  gold=Requirement pred=UNCLASSIFIED signals=pro:never,def:colon,claim:stative
+  U104  gold=Requirement pred=Claim        signals=claim:stative
+  U105  gold=Requirement pred=Claim        signals=claim:stative
+  U106  gold=Definition  pred=UNCLASSIFIED signals=-
+  U107  gold=NONE        pred=Definition   signals=def:colon
+  U108  gold=Acceptance  pred=UNCLASSIFIED signals=acc:threshold,claim:numeric
+  U109  gold=Acceptance  pred=UNCLASSIFIED signals=acc:threshold,claim:stative
+  U111  gold=Procedure   pred=UNCLASSIFIED signals=def:colon,claim:stative
+  U113  gold=Requirement pred=Claim        signals=claim:stative
+  U114  gold=Claim       pred=Definition   signals=def:is-a,claim:asserts,claim:stative
+  U115  gold=NONE        pred=Definition   signals=def:colon
+  U119  gold=Claim       pred=Exception    signals=exc:except,claim:stative
+  U120  gold=Claim       pred=Definition   signals=def:is-a,claim:stative
+  U123  gold=Claim       pred=Acceptance   signals=acc:test-ref,claim:numeric
+  U124  gold=Claim       pred=CONFLICT     signals=exc:except,def:is-a,def:colon,acc:test-ref,claim:stative,claim:numeric
+  U127  gold=NONE        pred=Definition   signals=def:colon
+  U129  gold=Acceptance  pred=Claim        signals=claim:stative
+  U130  gold=Acceptance  pred=UNCLASSIFIED signals=acc:verified-by,claim:stative
+  U131  gold=Acceptance  pred=CONFLICT     signals=req:must,def:is-a,claim:stative

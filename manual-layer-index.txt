@@ -1,0 +1,7 @@
+# Manual-layer index — one line per signed manual (name + sha256)
+indy-reads MANUAL.md sha256=dd70c5fd7f0764826b981477b5bf480fb72c8e9cf4c000334814253ee8bc15d3 path=/home/hatch/workspace/indy-reads/MANUAL.md signed=2026-11-24 wsign=verify-OK (IRX-172)
+ai-router MANUAL.md sha256=837413ab43dbfb7f00cfb94170b51bd6f4d1e65a9da1ff2451307adb1c495b62 sections=38 path=/home/hatch/workspace/free-stack/workers/MANUAL.md signed=2026-11-24 wsign=verify-OK (SDX-156)
+ledger-rs MANUAL.md sha256=74c2c8a211836079d0110e83339cca1860ea4b7e57179427f9c378b814af018e sections=33 path=/home/hatch/workspace/ledger-rs/MANUAL.md signed=2026-11-24 wsign=verify-OK (SDX-159)
+proof-ledger MANUAL.md sha256=946a240049aea4667df838f3d074b232a3191edfe838bb51e7a88bc2d15c7222 sections=37 path=/home/hatch/workspace/proof-ledger/MANUAL.md signed=2026-11-24 wsign=verify-OK (SDX-162)
+ktcp MANUAL.md sha256=6f99e85c4cd8d1d17a0daa38964d58d5083901404d178c8fe83ad290e8abb4cc sections=18 path=/home/hatch/workspace/ktcp/MANUAL.md signed=2026-11-24 wsign=verify-OK (SDX-153)
+skidz SKIDZ-MANUAL.md sha256=b45284e40e373ae153aff4192faccad41460115f9d12865b353061d9d25f2c43 sections=137 path=/home/hatch/workspace/skidzontheblock/docs/manual/SKIDZ-MANUAL.md signed=2026-11-23 wsign=verify-OK-preexisting (SDX-150)
